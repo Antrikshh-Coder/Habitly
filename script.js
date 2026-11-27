@@ -291,7 +291,18 @@ function updateSummary() {
     ringTextEl.textContent = `${percentage}%`;
   }
 
-  // Active Habits Badge in Section Header
+  // Section Header Counts (e.g. "0 completed  5 total habits")
+  const completedCountEl = document.getElementById('habits-completed-count');
+  if (completedCountEl) {
+    completedCountEl.textContent = completedToday;
+  }
+
+  const totalCountEl = document.getElementById('habits-total-count');
+  if (totalCountEl) {
+    totalCountEl.textContent = total;
+  }
+
+  // Active Habits Badge in Section Header (if present)
   const activeCountEl = document.getElementById('active-habits-count');
   if (activeCountEl) {
     activeCountEl.textContent = `${total} Active Habit${total === 1 ? '' : 's'}`;

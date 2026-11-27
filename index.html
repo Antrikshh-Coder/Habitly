@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Habitly – A modern, responsive habit-tracking dashboard built for CodGen Frontend Internship Week 2.">
+  <meta name="description" content="Habitly – Small habits. Extraordinary changes. A modern, responsive habit-tracking application.">
   <title>Habitly | Build habits that stick</title>
 
   <!-- Favicon using official brand logo -->
@@ -23,25 +23,20 @@
 
     <!-- ===================================================================
          HEADER
-         Requirements: Habitly name and logo/emoji, plain-text date
          =================================================================== -->
     <header class="header">
       <div class="header-brand">
         <a href="#" class="brand-link" aria-label="Habitly Home">
           <img src="logo.jpg" alt="Habitly Logo" class="brand-logo-img">
           <div class="brand-text-group">
-            <h1 class="logo-text">Habitly<span class="logo-dot">.</span></h1>
-            <p class="brand-sub">Build habits that stick</p>
+            <h1 class="logo-text">HABITLY</h1>
+            <p class="brand-sub">Small habits. Extraordinary changes.</p>
           </div>
         </a>
       </div>
 
       <div class="header-right">
-        <!-- Date shown as plain text -->
-        <div class="date-badge">
-          <span class="date-icon" aria-hidden="true">📅</span>
-          <span class="date-text" id="header-date">Today</span>
-        </div>
+        <div class="header-date" id="header-date">Friday, 27 November 2026</div>
       </div>
     </header>
 
@@ -51,109 +46,76 @@
     <main class="main-content">
 
       <!-- =================================================================
-           UPPER BOX: HERO BANNER & HABIT RHYTHM WIDGET
+           HERO SECTION WITH EMBEDDED DAILY INSPIRATION CARD
            ================================================================= -->
-      <section class="hero-banner" aria-label="Welcome and Daily Motivation">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-sparkle" aria-hidden="true">✨</span>
-            <span>DAILY PROGRESSION DASHBOARD</span>
+      <section class="hero-section" aria-label="Welcome and Daily Motivation">
+        <!-- Floating decorative accents -->
+        <span class="decor-accent decor-top-left" aria-hidden="true">🌱</span>
+        <span class="decor-accent decor-top-right" aria-hidden="true">🍃</span>
+        <span class="decor-accent decor-bottom-right" aria-hidden="true">✨</span>
+
+        <div class="hero-grid">
+          <!-- Left: Hero Headline & Subtext -->
+          <div class="hero-left">
+            <span class="hero-tagline">Your next chapter starts with one small step.</span>
+            <h2 class="hero-title">
+              Build better habits.<br>
+              <span class="hero-title-teal">Become your best self.</span>
+            </h2>
+            <p class="hero-subtext">
+              Every small action brings you closer to the person you want to become.
+              Start today, stay consistent, and celebrate every little win. ✨
+            </p>
           </div>
 
-          <h2 class="hero-heading">Good morning! 👋</h2>
-          <p class="hero-lead">Small steps every day lead to big changes. Start today, stay consistent, and celebrate every win along the way.</p>
-
-          <div class="hero-quote-box">
-            <span class="quote-icon" aria-hidden="true">“</span>
-            <blockquote class="quote-text">
-              Consistency beats perfection. You don't need to be perfect, you just need to keep showing up.
-            </blockquote>
-          </div>
-        </div>
-
-        <!-- Distinct Right Widget: Habit Rhythm Tracker -->
-        <div class="hero-widget-wrap" aria-hidden="true">
-          <div class="rhythm-card">
-            <div class="rhythm-header">
-              <span class="rhythm-title">
-                <span class="rhythm-dot"></span> Today's Habit Rhythm
-              </span>
-              <span class="rhythm-badge">Active</span>
-            </div>
-
-            <div class="rhythm-stat-row">
-              <div class="rhythm-score">
-                <span class="score-main" id="rhythm-score-main">0<span class="score-dim">/0</span></span>
-                <span class="score-tag" id="rhythm-score-tag">0% Completed</span>
+          <!-- Right: Daily Inspiration Card (Embedded in Hero) -->
+          <div class="hero-right">
+            <div class="daily-quote-card" id="daily-quote-card">
+              <div class="quote-card-header">
+                <span class="quote-header-title">Daily Inspiration</span>
+                <button type="button" class="btn-refresh-quote" id="btn-refresh-quote" title="Get another quote" aria-label="Refresh daily quote">
+                  <svg class="refresh-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  <span>New Quote</span>
+                </button>
               </div>
-              <span class="rhythm-remaining" id="rhythm-remaining">0 habits remaining</span>
-            </div>
 
-            <div class="rhythm-days">
-              <div class="day-dot done"><span class="day-label">M</span><span class="day-check">✓</span></div>
-              <div class="day-dot done"><span class="day-label">T</span><span class="day-check">✓</span></div>
-              <div class="day-dot done"><span class="day-label">W</span><span class="day-check">✓</span></div>
-              <div class="day-dot done"><span class="day-label">T</span><span class="day-check">✓</span></div>
-              <div class="day-dot current"><span class="day-label">F</span><span class="day-check" id="rhythm-day-current">0/0</span></div>
-              <div class="day-dot"><span class="day-label">S</span><span class="day-check">○</span></div>
-              <div class="day-dot"><span class="day-label">S</span><span class="day-check">○</span></div>
+              <div class="quote-card-body">
+                <span class="quote-decor-mark" aria-hidden="true">“</span>
+                <p class="quote-content" id="daily-quote-text">Loading your daily inspiration... ✨</p>
+                <p class="quote-author" id="daily-quote-author"></p>
+              </div>
             </div>
-
-            <div class="rhythm-footer">
-              <span class="flame-icon">🔥</span>
-              <span class="rhythm-footer-text">12-Day Streak Record · You're building momentum!</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           DAILY INSPIRATION QUOTE CARD (DUMMYJSON API + FALLBACK)
-           =================================================================== -->
-      <section class="daily-quote-section" aria-label="Daily Inspiration Quote">
-        <div class="daily-quote-card" id="daily-quote-card">
-          <div class="quote-card-header">
-            <div class="quote-card-meta">
-              <span class="quote-mark" aria-hidden="true">“</span>
-              <span class="quote-tag">DAILY INSPIRATION</span>
-            </div>
-            <button type="button" class="btn-refresh-quote" id="btn-refresh-quote" title="Get another quote" aria-label="Refresh daily quote">
-              <svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <polyline points="1 20 1 14 7 14"></polyline>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-              </svg>
-              <span>New Quote</span>
-            </button>
-          </div>
-
-          <div class="quote-card-body">
-            <p class="quote-content" id="daily-quote-text">Loading your daily inspiration... ✨</p>
-            <p class="quote-author" id="daily-quote-author"></p>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
            SUMMARY ROW (3 STAT CARDS)
-           - Done today (Fully dynamic: e.g. 3/5 with circular progress ring)
-           - Best streak (Static placeholder: 12 days)
-           - This week (Static placeholder: 78%)
+           - Done Today: Dynamic ratio + Circular Progress Ring
+           - Best Streak: 12 Days (Static placeholder) + Progress Bar
+           - This Week: 78% (Static placeholder) + Progress Bar
            =================================================================== -->
       <section class="summary-section" aria-label="Summary Statistics">
         <div class="stats-grid">
 
           <!-- Stat Card 1: Done Today (Dynamic) -->
           <article class="stat-card">
-            <div class="stat-meta">
-              <span class="stat-label">Done today</span>
-              <span class="stat-value" id="stat-done-today">0/0</span>
-              <p class="stat-desc">Habits completed</p>
-            </div>
-            <div class="stat-visual">
-              <div class="progress-ring" id="stat-progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Habits completed today progress">
-                <div class="ring-center">
-                  <span class="ring-text" id="stat-ring-text">0%</span>
+            <div class="stat-content">
+              <div class="stat-meta">
+                <span class="stat-label">Done Today</span>
+                <div class="stat-value" id="stat-done-today">0/5</div>
+                <p class="stat-desc">Habits completed</p>
+                <p class="stat-sub">Every small win matters.</p>
+              </div>
+              <div class="stat-visual">
+                <div class="progress-ring" id="stat-progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Habits completed today">
+                  <div class="ring-center">
+                    <span class="ring-text" id="stat-ring-text">0%</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -161,33 +123,34 @@
 
           <!-- Stat Card 2: Best Streak (Static Placeholder) -->
           <article class="stat-card">
-            <div class="stat-meta">
-              <span class="stat-label">Best streak</span>
-              <span class="stat-value">12 days</span>
-              <p class="stat-desc">Your personal best</p>
-            </div>
-            <div class="stat-visual">
-              <div class="streak-badge" aria-label="Active best streak">
-                <span class="streak-flame" aria-hidden="true">🔥</span>
-                <span class="streak-tag">ACTIVE</span>
+            <div class="stat-content-stacked">
+              <div class="stat-meta">
+                <span class="stat-label">Best Streak</span>
+                <div class="stat-value">12 Days</div>
+                <p class="stat-desc">Personal best</p>
+                <p class="stat-sub">Consistency creates progress.</p>
+              </div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                  <div class="stat-bar-fill fill-streak"></div>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Stat Card 3: This Week (Static Placeholder) -->
           <article class="stat-card">
-            <div class="stat-meta">
-              <span class="stat-label">This week</span>
-              <span class="stat-value">78%</span>
-              <p class="stat-desc">Weekly consistency</p>
-            </div>
-            <div class="stat-visual stat-visual-bar">
-              <div class="bar-header">
-                <span class="bar-sub">Target: 80%</span>
-                <span class="bar-score">78%</span>
+            <div class="stat-content-stacked">
+              <div class="stat-meta">
+                <span class="stat-label">This Week</span>
+                <div class="stat-value">78%</div>
+                <p class="stat-desc">Weekly consistency</p>
+                <p class="stat-sub">Keep building momentum.</p>
               </div>
-              <div class="bar-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="78% weekly consistency">
-                <div class="bar-fill"></div>
+              <div class="stat-bar-wrap">
+                <div class="stat-bar-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                  <div class="stat-bar-fill fill-week"></div>
+                </div>
               </div>
             </div>
           </article>
@@ -196,29 +159,33 @@
       </section>
 
       <!-- ===================================================================
-           ADD NEW HABIT SECTION
+           HABITS SECTION & ADD HABIT COMPONENT
            =================================================================== -->
-      <section class="add-habit-section" aria-labelledby="add-habit-heading">
-        <div class="add-habit-card">
-          <div class="add-habit-header">
-            <div class="add-habit-title-wrap">
-              <span class="add-habit-icon" aria-hidden="true">🌱</span>
-              <div>
-                <h2 id="add-habit-heading" class="add-habit-title">Add New Habit</h2>
-                <p class="add-habit-sub">Create a positive routine and track your daily momentum.</p>
-              </div>
-            </div>
+      <section class="habits-section" aria-labelledby="habits-heading">
+        
+        <!-- Section Header with Real-Time Counts -->
+        <div class="habits-header">
+          <div>
+            <h2 id="habits-heading" class="habits-title">Your Daily Habits</h2>
+            <p class="habits-subtitle">Little actions. Big transformations.</p>
           </div>
+          <div class="habits-counts-badge">
+            <span class="count-highlight" id="habits-completed-count">0</span> completed &nbsp;&nbsp;
+            <span class="count-highlight" id="habits-total-count">5</span> total habits
+          </div>
+        </div>
 
+        <!-- Add New Habit Component -->
+        <div class="add-habit-card">
           <form id="add-habit-form" class="add-habit-form" novalidate>
-            <div class="form-row">
+            <div class="form-input-row">
               <div class="input-wrap">
-                <label for="habit-name-input" class="sr-only">Habit Name</label>
+                <label for="habit-name-input" class="sr-only">Add a new daily habit</label>
                 <input
                   type="text"
                   id="habit-name-input"
                   class="habit-input"
-                  placeholder="e.g. Drink 2L Water, Read 20 Pages..."
+                  placeholder="Add a new daily habit (e.g., Walk 10,000 steps)..."
                   autocomplete="off"
                   maxlength="60"
                   aria-describedby="habit-form-msg"
@@ -229,34 +196,17 @@
               </button>
             </div>
 
-            <!-- Emoji Picker -->
+            <!-- Emoji Picker Row -->
             <div class="emoji-picker-container">
               <span class="emoji-picker-label">Choose an icon:</span>
               <div class="emoji-grid" id="emoji-picker" role="radiogroup" aria-label="Select habit emoji">
-                <!-- Injected / configured dynamically in JS or semantic buttons -->
+                <!-- Rendered dynamically by script.js -->
               </div>
             </div>
 
             <!-- Inline Validation Feedback -->
             <div id="habit-form-msg" class="form-feedback" role="alert" aria-live="polite"></div>
           </form>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           HABIT CARDS GRID (DYNAMIC JAVASCRIPT RENDERING)
-           =================================================================== -->
-      <section class="habits-section" aria-labelledby="habits-title">
-        
-        <div class="habits-header">
-          <div>
-            <h2 id="habits-title" class="habits-title">Your Daily Habits</h2>
-            <p class="habits-subtitle">Stay consistent and track your progress.</p>
-          </div>
-          <div class="active-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="active-habits-count">5 Active Habits</span>
-          </div>
         </div>
 
         <!-- Dynamic Container for Habit Cards & Empty State -->
@@ -266,7 +216,7 @@
       </section>
 
       <!-- ===================================================================
-           MOTIVATIONAL BANNER (PRESERVED WEEK 1)
+           MOTIVATIONAL FOOTER BANNER
            =================================================================== -->
       <section class="quote-banner" aria-label="Daily Inspiration Banner">
         <div class="quote-banner-icon-wrap" aria-hidden="true">
@@ -286,7 +236,6 @@
 
     <!-- ===================================================================
          FOOTER
-         Requirements: 'Built with the CodGen Frontend Internship | codgen.in'
          =================================================================== -->
     <footer class="footer">
       <p class="footer-text">

@@ -1,24 +1,25 @@
 /* ==========================================================================
    HABITLY – MODERN HABIT TRACKER STYLESHEET
-   Built for CodGen Frontend Internship | Week 1 & Week 2
+   Clean, Premium SaaS Visual Identity
    Pure HTML5 & CSS3 | Strict Design Token Alignment
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. DESIGN TOKENS (CSS VARIABLES)
-   Multiples of 8px spacing system, exact brief color palette
    -------------------------------------------------------------------------- */
 :root {
-  /* Brand Palette */
+  /* Brand Colors */
   --navy: #0B1F3A;
   --navy-light: #162F52;
-  --teal: #14B8A6;
-  --teal-hover: #0D9488;
+  --teal: #0D9488;
+  --teal-accent: #14B8A6;
   --teal-light: #CCFBF1;
+  --teal-hover: #0F766E;
   --bg-page: #F8FAFC;
   --card-bg: #FFFFFF;
   --text-main: #0B1F3A;
   --text-muted: #64748B;
+  --text-dim: #94A3B8;
   --border: #E2E8F0;
 
   /* Category Pastel Tones */
@@ -33,7 +34,7 @@
   --productivity-bg: #FCE7F3;
   --productivity-color: #BE185D;
 
-  /* Status Colors */
+  /* Feedback Colors */
   --success: #059669;
   --success-bg: #ECFDF5;
   --success-border: #A7F3D0;
@@ -41,22 +42,11 @@
   --danger-bg: #FEF2F2;
   --danger-border: #FECACA;
 
-  /* Spacing Scale (Multiples of 8px) */
-  --space-4: 4px;
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-20: 20px;
-  --space-24: 24px;
-  --space-32: 32px;
-  --space-40: 40px;
-
   /* Typography & Layout Metrics */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --card-radius: 12px;
-  --soft-shadow: 0 4px 16px -2px rgba(11, 31, 58, 0.05), 0 2px 6px -1px rgba(11, 31, 58, 0.03);
-  --hover-shadow: 0 10px 25px -4px rgba(11, 31, 58, 0.10), 0 4px 10px -2px rgba(11, 31, 58, 0.04);
-  --hero-shadow: 0 14px 34px -4px rgba(11, 31, 58, 0.18);
+  --card-radius: 16px;
+  --soft-shadow: 0 4px 16px -2px rgba(11, 31, 58, 0.05), 0 2px 6px -1px rgba(11, 31, 58, 0.02);
+  --hover-shadow: 0 10px 25px -4px rgba(11, 31, 58, 0.08), 0 4px 10px -2px rgba(11, 31, 58, 0.03);
   --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -98,29 +88,28 @@ body {
 
 /* --------------------------------------------------------------------------
    3. APP CONTAINER
-   Centered container (1040px) with balanced whitespace
    -------------------------------------------------------------------------- */
 .app-container {
-  max-width: 1040px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: var(--space-32) var(--space-24);
+  padding: 24px 32px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  gap: var(--space-32);
+  gap: 32px;
 }
 
 /* --------------------------------------------------------------------------
    4. HEADER
-   - Brand Logo & Title
-   - Plain-text Date
+   - Brand Logo & Title (All-caps bold HABITLY)
+   - Tagline: Small habits. Extraordinary changes.
+   - Plain-text right date
    -------------------------------------------------------------------------- */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--space-16);
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
 }
 
 .header-brand {
@@ -131,17 +120,17 @@ body {
 .brand-link {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: 12px;
   text-decoration: none;
   color: inherit;
 }
 
 .brand-logo-img {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.12);
 }
 
 .brand-text-group {
@@ -150,15 +139,11 @@ body {
 }
 
 .logo-text {
-  font-size: 1.625rem;
+  font-size: 1.125rem;
   font-weight: 800;
   color: var(--navy);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.logo-dot {
-  color: var(--teal);
+  letter-spacing: 0.05em;
+  line-height: 1.2;
 }
 
 .brand-sub {
@@ -170,28 +155,12 @@ body {
 .header-right {
   display: flex;
   align-items: center;
-  gap: var(--space-16);
 }
 
-.date-badge {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-16);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: var(--soft-shadow);
-}
-
-.date-icon {
-  font-size: 1rem;
-}
-
-.date-text {
+.header-date {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--navy);
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -200,279 +169,123 @@ body {
 .main-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-32);
+  gap: 32px;
 }
 
 /* --------------------------------------------------------------------------
-   6. UPPER BOX: HERO MOTIVATIONAL BANNER
-   - Deep navy gradient with glassmorphism habit rhythm widget
+   6. HERO SECTION WITH EMBEDDED DAILY INSPIRATION CARD
+   - Subtle soft mint/teal gradient
+   - Floating decorative accents
+   - Two-column layout
    -------------------------------------------------------------------------- */
-.hero-banner {
-  background: linear-gradient(135deg, var(--navy) 0%, #102A4C 60%, #0D233F 100%);
-  border-radius: var(--card-radius);
-  padding: var(--space-32);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-32);
-  box-shadow: var(--hero-shadow);
+.hero-section {
+  background: linear-gradient(135deg, #ECFDF5 0%, #F5FBF9 50%, #E6FAF4 100%);
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  border-radius: 20px;
+  padding: 44px 48px;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--soft-shadow);
 }
 
-.hero-banner::before {
-  content: '';
+/* Decorative Floating Accents */
+.decor-accent {
   position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0) 70%);
-  border-radius: 50%;
   pointer-events: none;
+  user-select: none;
 }
 
-.hero-content {
-  flex: 1;
-  max-width: 540px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
+.decor-top-left {
+  top: 24px;
+  left: 36px;
+  font-size: 1.35rem;
+  opacity: 0.65;
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.decor-top-right {
+  top: 28px;
+  right: 48px;
+  font-size: 1.25rem;
+  opacity: 0.55;
+  animation: floatSlow 5s ease-in-out infinite 1s;
+}
+
+.decor-bottom-right {
+  bottom: 24px;
+  right: 130px;
+  font-size: 1rem;
+  opacity: 0.7;
+  animation: pulseStar 3s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseStar {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 0.95; }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
   z-index: 1;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  padding: 4px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #E2E8F0;
-}
-
-.badge-sparkle {
-  font-size: 0.8125rem;
-}
-
-.hero-heading {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #FFFFFF;
-}
-
-.hero-lead {
-  font-size: 0.9375rem;
-  color: #CBD5E1;
-  line-height: 1.5;
-}
-
-.hero-quote-box {
-  margin-top: var(--space-8);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-8);
-  padding: var(--space-12) var(--space-16);
-  background: rgba(255, 255, 255, 0.06);
-  border-left: 3px solid var(--teal);
-  border-radius: 0 8px 8px 0;
-}
-
-.quote-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--teal);
-  font-family: serif;
-}
-
-.quote-text {
-  font-size: 0.875rem;
-  font-style: italic;
-  color: #E2E8F0;
-  line-height: 1.45;
-}
-
-/* Hero Widget: Habit Rhythm Tracker Card */
-.hero-widget-wrap {
-  flex-shrink: 0;
-  z-index: 1;
-}
-
-.rhythm-card {
-  width: 290px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 12px;
-  padding: var(--space-16);
+.hero-left {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  gap: 8px;
 }
 
-.rhythm-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.rhythm-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #F8FAFC;
-}
-
-.rhythm-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 8px var(--teal);
-}
-
-.rhythm-badge {
-  font-size: 0.625rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(20, 184, 166, 0.2);
-  color: #5EEAD4;
-  border: 1px solid rgba(20, 184, 166, 0.35);
-}
-
-.rhythm-stat-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.rhythm-score {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-8);
-}
-
-.score-main {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-
-.score-dim {
+.hero-tagline {
   font-size: 0.9375rem;
-  color: #94A3B8;
   font-weight: 600;
-}
-
-.score-tag {
-  font-size: 0.75rem;
-  font-weight: 700;
   color: var(--teal);
+  letter-spacing: -0.01em;
 }
 
-.rhythm-remaining {
-  font-size: 0.6875rem;
-  color: #94A3B8;
-}
-
-/* Day Dots Row */
-.rhythm-days {
-  display: flex;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 8px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.day-dot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.day-label {
-  font-size: 0.625rem;
-  font-weight: 600;
-  color: #94A3B8;
-}
-
-.day-check {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #94A3B8;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-}
-
-.day-dot.done .day-check {
-  background: var(--teal);
-  color: #FFFFFF;
-  box-shadow: 0 0 6px rgba(20, 184, 166, 0.5);
-}
-
-.day-dot.current .day-check {
-  background: #FFFFFF;
+.hero-title {
+  font-size: 2.375rem;
+  font-weight: 800;
   color: var(--navy);
-  font-weight: 800;
-  font-size: 0.625rem;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 4px 0 8px 0;
 }
 
-.rhythm-footer {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.6875rem;
-  color: #CBD5E1;
+.hero-title-teal {
+  color: var(--teal);
 }
 
-.flame-icon {
-  font-size: 0.875rem;
+.hero-subtext {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 480px;
 }
 
-/* --------------------------------------------------------------------------
-   7. DAILY INSPIRATION QUOTE CARD (DUMMYJSON API + FALLBACK)
-   -------------------------------------------------------------------------- */
-.daily-quote-section {
+/* Daily Inspiration Card (Inside Hero) */
+.hero-right {
   width: 100%;
 }
 
 .daily-quote-card {
-  background: var(--card-bg);
+  background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: var(--space-20) var(--space-24);
-  box-shadow: var(--soft-shadow);
+  padding: 24px 28px;
+  box-shadow: 0 4px 20px -2px rgba(11, 31, 58, 0.05);
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
-  position: relative;
-  overflow: hidden;
+  gap: 12px;
   transition: var(--transition);
-  border-left: 4px solid var(--teal);
 }
 
 .daily-quote-card:hover {
@@ -486,47 +299,31 @@ body {
   justify-content: space-between;
 }
 
-.quote-card-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.quote-mark {
-  font-size: 1.75rem;
-  line-height: 1;
-  font-family: Georgia, serif;
+.quote-header-title {
+  font-size: 0.875rem;
+  font-weight: 700;
   color: var(--teal);
-  font-weight: 900;
-}
-
-.quote-tag {
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--teal);
-  text-transform: uppercase;
 }
 
 .btn-refresh-quote {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: transparent;
+  background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--navy);
   cursor: pointer;
   transition: var(--transition);
 }
 
 .btn-refresh-quote:hover {
-  background-color: var(--bg-page);
-  color: var(--navy);
-  border-color: #CBD5E1;
+  background-color: #F0FDFA;
+  border-color: var(--teal-accent);
+  color: var(--teal);
 }
 
 .btn-refresh-quote:active .refresh-icon {
@@ -540,27 +337,35 @@ body {
 .quote-card-body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+}
+
+.quote-decor-mark {
+  font-size: 2.25rem;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: #5EEAD4;
+  margin-bottom: -4px;
+  user-select: none;
 }
 
 .quote-content {
-  font-size: 1rem;
-  font-style: italic;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--navy);
   line-height: 1.5;
   transition: opacity 0.25s ease;
 }
 
 .quote-content.loading {
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .quote-author {
   font-size: 0.8125rem;
-  font-weight: 700;
   color: var(--text-muted);
-  text-align: right;
-  min-height: 1.2rem;
+  font-weight: 500;
+  margin-top: 4px;
 }
 
 .quote-author::before {
@@ -572,10 +377,10 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   8. SUMMARY ROW (3 STAT CARDS)
-   - Done today (Dynamic)
-   - Best streak 12 days (Static)
-   - This week 78% (Static)
+   7. SUMMARY ROW (3 STAT CARDS)
+   - Done Today: Ratio + Progress Ring + Every small win matters
+   - Best Streak: 12 Days + Consistency creates progress + Bar
+   - This Week: 78% + Keep building momentum + Bar
    -------------------------------------------------------------------------- */
 .summary-section {
   width: 100%;
@@ -584,17 +389,17 @@ body {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-16);
+  gap: 20px;
 }
 
 .stat-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: var(--space-24);
+  padding: 24px;
   box-shadow: var(--soft-shadow);
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
   transition: var(--transition);
 }
@@ -604,49 +409,70 @@ body {
   box-shadow: var(--hover-shadow);
 }
 
+.stat-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.stat-content-stacked {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 18px;
+}
+
 .stat-meta {
   display: flex;
   flex-direction: column;
 }
 
 .stat-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
 
 .stat-value {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 800;
   color: var(--navy);
-  line-height: 1.2;
+  line-height: 1.15;
+  margin-bottom: 4px;
 }
 
 .stat-desc {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--text-dim);
   margin-top: 2px;
 }
 
 /* Stat Visual 1: Circular Progress Ring */
 .progress-ring {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: conic-gradient(var(--teal) 0% 0%, var(--border) 0% 100%);
+  background: conic-gradient(var(--teal-accent) 0% 0%, var(--border) 0% 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
   transition: background 0.4s ease;
+  flex-shrink: 0;
 }
 
 .ring-center {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background-color: var(--card-bg);
   display: flex;
@@ -655,93 +481,91 @@ body {
 }
 
 .ring-text {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  color: var(--teal);
+  color: var(--navy);
   transition: color 0.3s ease;
 }
 
-/* Stat Visual 2: Best Streak Flame Badge */
-.streak-badge {
-  width: 60px;
-  height: 60px;
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
-  border-radius: var(--card-radius);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.streak-flame {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.streak-tag {
-  font-size: 0.625rem;
-  font-weight: 800;
-  color: #B45309;
-  letter-spacing: 0.05em;
-  margin-top: 2px;
-}
-
-/* Stat Visual 3: Weekly Progress Bar */
-.stat-visual-bar {
-  width: 110px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.bar-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.bar-score {
-  color: var(--teal);
-}
-
-.bar-track {
+/* Stat Visual 2 & 3: Horizontal Progress Bar */
+.stat-bar-wrap {
   width: 100%;
-  height: 8px;
+}
+
+.stat-bar-track {
+  width: 100%;
+  height: 6px;
   background-color: var(--border);
   border-radius: 999px;
   overflow: hidden;
 }
 
-.bar-fill {
-  width: 78%;
+.stat-bar-fill {
   height: 100%;
-  background: var(--teal);
+  background-color: var(--teal);
   border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.fill-streak {
+  width: 65%;
+}
+
+.fill-week {
+  width: 78%;
 }
 
 /* --------------------------------------------------------------------------
-   9. ADD NEW HABIT COMPONENT
-   - Habit Name Input
-   - Add Habit Button
-   - Emoji Picker with 12 items
-   - Inline Validation Feedback
+   8. HABITS SECTION & ADD HABIT COMPONENT
    -------------------------------------------------------------------------- */
-.add-habit-section {
+.habits-section {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
+.habits-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.habits-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.habits-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.habits-counts-badge {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.count-highlight {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Add Habit Card */
 .add-habit-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: var(--space-24);
+  padding: 24px;
   box-shadow: var(--soft-shadow);
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
+  gap: 16px;
   transition: var(--transition);
 }
 
@@ -749,51 +573,16 @@ body {
   box-shadow: var(--hover-shadow);
 }
 
-.add-habit-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.add-habit-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.add-habit-icon {
-  font-size: 1.5rem;
-  background: var(--teal-light);
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.add-habit-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--navy);
-  letter-spacing: -0.02em;
-}
-
-.add-habit-sub {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
 .add-habit-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: 16px;
 }
 
-.form-row {
+.form-input-row {
   display: flex;
-  gap: var(--space-12);
+  gap: 12px;
+  align-items: center;
 }
 
 .input-wrap {
@@ -802,10 +591,10 @@ body {
 
 .habit-input {
   width: 100%;
-  min-height: 44px;
-  padding: 0 var(--space-16);
+  height: 48px;
+  padding: 0 18px;
   border: 1.5px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   font-family: var(--font-family);
   font-size: 0.9375rem;
   color: var(--navy);
@@ -819,34 +608,34 @@ body {
 }
 
 .habit-input:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+  border-color: var(--teal-accent);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
 }
 
 .btn-add-habit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-8);
-  min-height: 44px;
-  padding: 0 var(--space-20);
-  background-color: var(--teal);
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  background-color: var(--navy);
   color: #FFFFFF;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  border: none;
+  border-radius: 10px;
   font-family: var(--font-family);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 2px 4px rgba(20, 184, 166, 0.25);
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.15);
   transition: var(--transition);
 }
 
 .btn-add-habit:hover {
-  background-color: var(--teal-hover);
-  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+  background-color: var(--navy-light);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.25);
 }
 
 .btn-add-habit:active {
@@ -862,30 +651,30 @@ body {
 /* Emoji Picker */
 .emoji-picker-container {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .emoji-picker-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .emoji-grid {
   display: flex;
+  align-items: center;
+  gap: 6px;
   flex-wrap: wrap;
-  gap: var(--space-8);
 }
 
 .emoji-btn {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 8px;
-  border: 1.5px solid var(--border);
-  background: #FFFFFF;
+  border: 1.5px solid transparent;
+  background: transparent;
   font-size: 1.25rem;
   cursor: pointer;
   display: flex;
@@ -895,16 +684,16 @@ body {
 }
 
 .emoji-btn:hover {
-  background-color: var(--bg-page);
-  border-color: #CBD5E1;
+  background-color: #F1F5F9;
   transform: scale(1.08);
 }
 
+/* Selected Emoji Chip (Soft teal container as in screenshot) */
 .emoji-btn.selected {
-  border-color: var(--teal);
+  border-color: var(--teal-accent);
   background-color: var(--teal-light);
-  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.3);
-  transform: scale(1.08);
+  box-shadow: 0 0 0 1px var(--teal-accent);
+  transform: scale(1.06);
 }
 
 /* Inline Validation Feedback */
@@ -912,7 +701,7 @@ body {
   font-size: 0.8125rem;
   font-weight: 600;
   padding: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   min-height: 0;
   transition: var(--transition);
   display: none;
@@ -922,7 +711,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   margin-top: 4px;
   animation: fadeIn 0.25s ease;
 }
@@ -945,79 +734,31 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   10. HABIT CARDS GRID (DYNAMIC JAVASCRIPT RENDERING)
+   9. HABIT CARDS GRID (DYNAMIC JAVASCRIPT RENDERING)
    -------------------------------------------------------------------------- */
-.habits-section {
-  width: 100%;
-}
-
-.habits-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: var(--space-16);
-  gap: var(--space-16);
-}
-
-.habits-title {
-  font-size: 1.375rem;
-  font-weight: 800;
-  color: var(--navy);
-  letter-spacing: -0.02em;
-}
-
-.habits-subtitle {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.active-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: 4px 12px;
-  background-color: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--navy);
-  box-shadow: var(--soft-shadow);
-  white-space: nowrap;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--teal);
-}
-
-/* CSS Grid layout */
 .habits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-20);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-/* Habit Card (White + soft shadow + 12px radius) */
+/* Habit Card */
 .habit-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  padding: var(--space-24);
+  padding: 24px;
   box-shadow: var(--soft-shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-16);
+  gap: 16px;
   transition: var(--transition);
   position: relative;
 }
 
 .habit-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--hover-shadow);
   border-color: #CBD5E1;
 }
@@ -1036,13 +777,13 @@ body {
 .habit-top-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: 8px;
 }
 
 .habit-emoji-wrap {
   width: 48px;
   height: 48px;
-  border-radius: var(--card-radius);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1130,9 +871,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-8);
+  gap: 8px;
   min-height: 44px;
-  padding: 0 var(--space-16);
+  padding: 0 16px;
   background-color: var(--navy);
   color: #FFFFFF;
   border: 1px solid transparent;
@@ -1155,16 +896,16 @@ body {
   transform: translateY(0);
 }
 
-/* Completed Button State: Teal or Green Background */
+/* Completed Button State: Teal Background */
 .btn-complete.completed {
   background-color: var(--teal);
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.35);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
 }
 
 .btn-complete.completed:hover {
   background-color: var(--teal-hover);
-  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.45);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.45);
 }
 
 .btn-icon {
@@ -1173,20 +914,20 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   11. BEAUTIFUL EMPTY STATE
+   10. BEAUTIFUL EMPTY STATE
    -------------------------------------------------------------------------- */
 .empty-state {
   grid-column: 1 / -1;
   background: var(--card-bg);
   border: 2px dashed var(--border);
   border-radius: var(--card-radius);
-  padding: var(--space-40) var(--space-24);
+  padding: 48px 24px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-12);
+  gap: 12px;
   box-shadow: var(--soft-shadow);
   animation: fadeIn 0.3s ease;
 }
@@ -1223,16 +964,16 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   12. MOTIVATIONAL BANNER WITH SVG FOLIAGE
+   11. MOTIVATIONAL BANNER WITH SVG FOLIAGE
    -------------------------------------------------------------------------- */
 .quote-banner {
   background: linear-gradient(135deg, var(--navy) 0%, #17385E 100%);
   border-radius: var(--card-radius);
-  padding: var(--space-24) var(--space-32);
+  padding: 24px 32px;
   color: #FFFFFF;
   display: flex;
   align-items: center;
-  gap: var(--space-20);
+  gap: 20px;
   box-shadow: var(--soft-shadow);
 }
 
@@ -1264,12 +1005,11 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   13. FOOTER
-   - Exactly: 'Built with the CodGen Frontend Internship | codgen.in'
+   12. FOOTER
    -------------------------------------------------------------------------- */
 .footer {
   text-align: center;
-  padding: var(--space-24) 0;
+  padding: 24px 0;
   border-top: 1px solid var(--border);
   margin-top: auto;
 }
@@ -1292,28 +1032,19 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   14. RESPONSIVE DESIGN (360px Phone, 768px Tablet, 1040px / 1280px Desktop)
+   13. RESPONSIVE DESIGN (360px Phone, 768px Tablet, 1140px Desktop)
    -------------------------------------------------------------------------- */
 
-/* TABLET (max-width: 860px) */
-@media (max-width: 860px) {
-  .hero-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-24);
-  }
-
-  .hero-widget-wrap {
-    width: 100%;
-  }
-
-  .rhythm-card {
-    width: 100%;
+/* TABLET (max-width: 900px) */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .stats-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-12);
+    gap: 16px;
   }
 
   .habits-grid {
@@ -1321,61 +1052,41 @@ body {
   }
 }
 
-/* PHONE (max-width: 480px / 360px targeted) */
-@media (max-width: 480px) {
+/* PHONE (max-width: 540px) */
+@media (max-width: 540px) {
   .app-container {
-    padding: var(--space-16);
-    gap: var(--space-20);
+    padding: 16px;
+    gap: 24px;
   }
 
-  .logo-text {
-    font-size: 1.375rem;
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
-  .brand-sub {
-    display: none;
-  }
-
-  .brand-logo-img {
-    width: 38px;
-    height: 38px;
-  }
-
-  .date-badge {
-    padding: var(--space-4) var(--space-8);
-  }
-
-  .date-text {
+  .header-date {
     font-size: 0.75rem;
   }
 
-  .hero-banner {
-    padding: var(--space-20) var(--space-16);
+  .hero-section {
+    padding: 28px 20px;
+    border-radius: 16px;
   }
 
-  .hero-heading {
-    font-size: 1.375rem;
+  .hero-title {
+    font-size: 1.75rem;
   }
 
-  .hero-lead {
+  .hero-subtext {
     font-size: 0.875rem;
   }
 
-  /* Daily Quote on phone */
   .daily-quote-card {
-    padding: var(--space-16);
+    padding: 18px 20px;
   }
 
-  .quote-content {
-    font-size: 0.9375rem;
-  }
-
-  /* Add Habit on phone */
-  .add-habit-card {
-    padding: var(--space-16);
-  }
-
-  .form-row {
+  .form-input-row {
     flex-direction: column;
   }
 
@@ -1383,33 +1094,23 @@ body {
     width: 100%;
   }
 
-  .emoji-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1.125rem;
-  }
-
-  /* One column on phones */
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .stat-card {
-    padding: var(--space-16);
-  }
-
-  /* One column on phones */
   .habits-grid {
     grid-template-columns: 1fr;
   }
 
-  .habit-card {
-    padding: var(--space-16);
+  .habits-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .quote-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: var(--space-16);
+    padding: 20px;
   }
 }
