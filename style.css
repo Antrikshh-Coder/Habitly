@@ -1,6 +1,6 @@
 /* ==========================================================================
    HABITLY – MODERN HABIT TRACKER STYLESHEET
-   Built for CodGen Frontend Internship | Week 1 Assignment
+   Built for CodGen Frontend Internship | Week 1 & Week 2
    Pure HTML5 & CSS3 | Strict Design Token Alignment
    ========================================================================== */
 
@@ -32,6 +32,14 @@
   --wellness-color: #15803D;
   --productivity-bg: #FCE7F3;
   --productivity-color: #BE185D;
+
+  /* Status Colors */
+  --success: #059669;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
 
   /* Spacing Scale (Multiples of 8px) */
   --space-4: 4px;
@@ -76,6 +84,18 @@ body {
   min-height: 100vh;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 /* --------------------------------------------------------------------------
    3. APP CONTAINER
    Centered container (1040px) with balanced whitespace
@@ -94,7 +114,6 @@ body {
    4. HEADER
    - Brand Logo & Title
    - Plain-text Date
-   - User Avatar
    -------------------------------------------------------------------------- */
 .header {
   display: flex;
@@ -185,7 +204,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   6. UPPER BOX: HERO MOTIVATIONAL BANNER (Modern, Cool & Different)
+   6. UPPER BOX: HERO MOTIVATIONAL BANNER
    - Deep navy gradient with glassmorphism habit rhythm widget
    -------------------------------------------------------------------------- */
 .hero-banner {
@@ -405,6 +424,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: var(--transition);
 }
 
 .day-dot.done .day-check {
@@ -434,11 +454,128 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   7. SUMMARY ROW (3 STAT CARDS) - EXACT FIRST DEPLOYMENT DESIGN
-   - Done today 3/5
-   - Best streak 12 days
-   - This week 78%
-   - 12px radius, soft shadow, clean typography
+   7. DAILY INSPIRATION QUOTE CARD (DUMMYJSON API + FALLBACK)
+   -------------------------------------------------------------------------- */
+.daily-quote-section {
+  width: 100%;
+}
+
+.daily-quote-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-20) var(--space-24);
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  border-left: 4px solid var(--teal);
+}
+
+.daily-quote-card:hover {
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-2px);
+}
+
+.quote-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quote-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.quote-mark {
+  font-size: 1.75rem;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: var(--teal);
+  font-weight: 900;
+}
+
+.quote-tag {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.btn-refresh-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-refresh-quote:hover {
+  background-color: var(--bg-page);
+  color: var(--navy);
+  border-color: #CBD5E1;
+}
+
+.btn-refresh-quote:active .refresh-icon {
+  transform: rotate(180deg);
+}
+
+.refresh-icon {
+  transition: transform 0.3s ease;
+}
+
+.quote-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-content {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.5;
+  transition: opacity 0.25s ease;
+}
+
+.quote-content.loading {
+  opacity: 0.7;
+}
+
+.quote-author {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+  min-height: 1.2rem;
+}
+
+.quote-author::before {
+  content: "— ";
+}
+
+.quote-author:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. SUMMARY ROW (3 STAT CARDS)
+   - Done today (Dynamic)
+   - Best streak 12 days (Static)
+   - This week 78% (Static)
    -------------------------------------------------------------------------- */
 .summary-section {
   width: 100%;
@@ -499,11 +636,12 @@ body {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: conic-gradient(var(--teal) 0% 60%, var(--border) 60% 100%);
+  background: conic-gradient(var(--teal) 0% 0%, var(--border) 0% 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.4s ease;
 }
 
 .ring-center {
@@ -520,6 +658,7 @@ body {
   font-size: 0.75rem;
   font-weight: 800;
   color: var(--teal);
+  transition: color 0.3s ease;
 }
 
 /* Stat Visual 2: Best Streak Flame Badge */
@@ -584,10 +723,229 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   8. HABIT CARDS GRID - EXACT FIRST DEPLOYMENT DESIGN
-   - Emoji in pastel box, category badge, habit title, teal-highlighted streak
-   - Full-width visible Complete button
-   - Responsive multi-column grid via CSS Grid
+   9. ADD NEW HABIT COMPONENT
+   - Habit Name Input
+   - Add Habit Button
+   - Emoji Picker with 12 items
+   - Inline Validation Feedback
+   -------------------------------------------------------------------------- */
+.add-habit-section {
+  width: 100%;
+}
+
+.add-habit-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-24);
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  transition: var(--transition);
+}
+
+.add-habit-card:hover {
+  box-shadow: var(--hover-shadow);
+}
+
+.add-habit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.add-habit-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.add-habit-icon {
+  font-size: 1.5rem;
+  background: var(--teal-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-habit-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.add-habit-sub {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.add-habit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.form-row {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.input-wrap {
+  flex: 1;
+}
+
+.habit-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.9375rem;
+  color: var(--navy);
+  background-color: #FFFFFF;
+  outline: none;
+  transition: var(--transition);
+}
+
+.habit-input::placeholder {
+  color: #94A3B8;
+}
+
+.habit-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+
+.btn-add-habit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-20);
+  background-color: var(--teal);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(20, 184, 166, 0.25);
+  transition: var(--transition);
+}
+
+.btn-add-habit:hover {
+  background-color: var(--teal-hover);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-add-habit:active {
+  transform: translateY(0);
+}
+
+.btn-add-icon {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Emoji Picker */
+.emoji-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.emoji-picker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.emoji-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.emoji-btn:hover {
+  background-color: var(--bg-page);
+  border-color: #CBD5E1;
+  transform: scale(1.08);
+}
+
+.emoji-btn.selected {
+  border-color: var(--teal);
+  background-color: var(--teal-light);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.3);
+  transform: scale(1.08);
+}
+
+/* Inline Validation Feedback */
+.form-feedback {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0;
+  border-radius: 6px;
+  min-height: 0;
+  transition: var(--transition);
+  display: none;
+}
+
+.form-feedback.show {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 4px;
+  animation: fadeIn 0.25s ease;
+}
+
+.form-feedback.error {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.form-feedback.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   10. HABIT CARDS GRID (DYNAMIC JAVASCRIPT RENDERING)
    -------------------------------------------------------------------------- */
 .habits-section {
   width: 100%;
@@ -655,6 +1013,7 @@ body {
   justify-content: space-between;
   gap: var(--space-16);
   transition: var(--transition);
+  position: relative;
 }
 
 .habit-card:hover {
@@ -663,10 +1022,21 @@ body {
   border-color: #CBD5E1;
 }
 
+.habit-card.is-completed {
+  border-color: rgba(20, 184, 166, 0.4);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+}
+
 .habit-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.habit-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
 }
 
 .habit-emoji-wrap {
@@ -678,6 +1048,7 @@ body {
   justify-content: center;
   font-size: 1.6rem;
   user-select: none;
+  background-color: var(--wellness-bg);
 }
 
 .emoji-health { background-color: var(--health-bg); }
@@ -701,6 +1072,27 @@ body {
 .badge-wellness { background-color: var(--wellness-bg); color: var(--wellness-color); }
 .badge-productivity { background-color: var(--productivity-bg); color: var(--productivity-color); }
 
+/* Delete Habit Button */
+.btn-delete {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-delete:hover {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  transform: scale(1.1);
+}
+
 .habit-body {
   display: flex;
   flex-direction: column;
@@ -712,6 +1104,7 @@ body {
   font-weight: 700;
   color: var(--navy);
   letter-spacing: -0.01em;
+  word-break: break-word;
 }
 
 .streak-row {
@@ -726,13 +1119,12 @@ body {
   font-size: 0.95rem;
 }
 
-/* Teal streak highlight as per PDF design guide */
 .streak-highlight {
   color: var(--teal);
   font-weight: 700;
 }
 
-/* Complete Button (Teal, visible, with hover state) */
+/* Complete Button */
 .btn-complete {
   width: 100%;
   display: flex;
@@ -741,7 +1133,7 @@ body {
   gap: var(--space-8);
   min-height: 44px;
   padding: 0 var(--space-16);
-  background-color: var(--teal);
+  background-color: var(--navy);
   color: #FFFFFF;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -749,18 +1141,30 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(20, 184, 166, 0.2);
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.15);
   transition: var(--transition);
 }
 
 .btn-complete:hover {
-  background-color: var(--teal-hover);
-  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+  background-color: var(--navy-light);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.25);
   transform: translateY(-1px);
 }
 
 .btn-complete:active {
   transform: translateY(0);
+}
+
+/* Completed Button State: Teal or Green Background */
+.btn-complete.completed {
+  background-color: var(--teal);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.35);
+}
+
+.btn-complete.completed:hover {
+  background-color: var(--teal-hover);
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.45);
 }
 
 .btn-icon {
@@ -769,7 +1173,57 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   9. MOTIVATIONAL BANNER WITH SVG FOLIAGE
+   11. BEAUTIFUL EMPTY STATE
+   -------------------------------------------------------------------------- */
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--card-bg);
+  border: 2px dashed var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-40) var(--space-24);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  box-shadow: var(--soft-shadow);
+  animation: fadeIn 0.3s ease;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseEmoji 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseEmoji {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.empty-state-desc {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   12. MOTIVATIONAL BANNER WITH SVG FOLIAGE
    -------------------------------------------------------------------------- */
 .quote-banner {
   background: linear-gradient(135deg, var(--navy) 0%, #17385E 100%);
@@ -810,7 +1264,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   10. FOOTER
+   13. FOOTER
    - Exactly: 'Built with the CodGen Frontend Internship | codgen.in'
    -------------------------------------------------------------------------- */
 .footer {
@@ -838,7 +1292,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   11. RESPONSIVE DESIGN (360px Phone, 768px Tablet, 1040px Desktop)
+   14. RESPONSIVE DESIGN (360px Phone, 768px Tablet, 1040px / 1280px Desktop)
    -------------------------------------------------------------------------- */
 
 /* TABLET (max-width: 860px) */
@@ -907,7 +1361,35 @@ body {
     font-size: 0.875rem;
   }
 
-  /* One column on phones as required by PDF */
+  /* Daily Quote on phone */
+  .daily-quote-card {
+    padding: var(--space-16);
+  }
+
+  .quote-content {
+    font-size: 0.9375rem;
+  }
+
+  /* Add Habit on phone */
+  .add-habit-card {
+    padding: var(--space-16);
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .btn-add-habit {
+    width: 100%;
+  }
+
+  .emoji-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.125rem;
+  }
+
+  /* One column on phones */
   .stats-grid {
     grid-template-columns: 1fr;
   }
@@ -916,7 +1398,7 @@ body {
     padding: var(--space-16);
   }
 
-  /* One column on phones as required by PDF */
+  /* One column on phones */
   .habits-grid {
     grid-template-columns: 1fr;
   }

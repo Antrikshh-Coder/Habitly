@@ -1,52 +1,97 @@
-# 🚀 Habitly – Layout & Habit Cards
+# 🚀 Habitly – Modern Habit Tracking Application
 
 > **CodGen Frontend Development Internship | Habitly**  
-> **Week 1 Task Brief: Build the Habitly Layout**  
+> **Week 2 Assignment: MAKE IT WORK – Turn Habitly into a Functional Habit Tracking Application**  
 > Built by **Antriksh Manwadkar**
 
 ---
 
 ## 📌 Project Overview
 
-**Habitly** is a clean, modern, and responsive static habit-tracking dashboard built strictly according to the **CodGen Week 1 Task Brief: Layout & Habit Cards**. It allows users to visually inspect their daily habits, track active streaks, and observe progress statistics in a well-crafted SaaS interface.
+**Habitly** is a clean, modern, and fully functional SaaS habit-tracking dashboard. Upgraded for **CodGen Week 2**, it transforms the static Week 1 design into an interactive, data-driven web application using **Pure Vanilla JavaScript (ES6+)**, browser `localStorage`, and the **DummyJSON Quotes API**.
 
-- **Technologies**: Pure HTML5 & CSS3 (Zero JavaScript)
+- **Technologies**: Pure HTML5, CSS3, Vanilla JavaScript (Zero external frameworks/libraries)
 - **Live Demo (GitHub Pages)**: [https://antrikshh-coder.github.io/Habitly/](https://antrikshh-coder.github.io/Habitly/)
 - **GitHub Repository**: [https://github.com/Antrikshh-Coder/Habitly](https://github.com/Antrikshh-Coder/Habitly)
 
 ---
 
-## 🎨 Visual Assets & Design Details
+## ✨ Features & Week 2 Implementation
 
-1. **Official Brand Logo**:
-   - High-resolution Habitly calendar with active checkmark logo (`logo.jpg`).
-   - Accompanying bold brand title: `Habitly.` with a signature teal terminal period.
-2. **Browser Tab Favicon**:
-   - Linked to `logo.jpg` for a polished browser tab appearance.
-3. **Daily Habits Tracked**:
-   - 💧 **Drink 2L Water** (Category: Health | Streak: 7 days)
-   - 📚 **Read 20 Pages** (Category: Learning | Streak: 12 days)
-   - 🏃 **Morning Exercise** (Category: Fitness | Streak: 5 days)
-   - 🧘 **Meditation** (Category: Wellness | Streak: 9 days)
-   - 💻 **Learn Coding** (Category: Productivity | Streak: 15 days)
+### 1. Data-First JavaScript Array Architecture
+- Dynamic habit management storing habits in an array of objects:
+  ```javascript
+  {
+    id: "habit-1",
+    name: "Drink 2L Water",
+    emoji: "💧",
+    completedDates: []
+  }
+  ```
+- 5 Default habits initialized on first launch:
+  1. 💧 Drink 2L Water
+  2. 📚 Read 20 Pages
+  3. 🏃 Morning Exercise
+  4. 🧘 Meditation
+  5. 💻 Learn Coding
+- Safe initialization: User modifications and deleted states are persisted and never overwritten with defaults on refresh.
+
+### 2. Dynamic Habit Rendering
+- `renderHabits()` and `createHabitCard(habit)` dynamically construct cards with semantic HTML.
+- Preserved category pastel tags (Health, Learning, Fitness, Wellness, Productivity) and teal-highlighted active streak tags.
+
+### 3. Add New Habit Component
+- Input field with keyboard Enter submission support.
+- Interactive 12-icon emoji picker (`💧 📚 🏃 🧘 💻 🎨 🎯 🥗 🚴 🎵 🌱 💤`).
+- Full inline validation (no blocking `alert()` popups):
+  - Rejects empty or whitespace-only inputs ("Please enter a habit name.").
+  - Case-insensitive duplicate detection ("This habit already exists!").
+  - Success feedback toast ("Habit added successfully! 🎉").
+
+### 4. Complete & Undo Tracking
+- Toggle completion button with real-time state feedback.
+- Incomplete: `Complete`
+- Completed: `✓ Completed` (teal highlight, active background).
+- Uses local calendar dates formatted as `YYYY-MM-DD` via `new Date().toLocaleDateString('en-CA')` (preventing UTC timezone shift bugs).
+
+### 5. Delete with Confirmation
+- Clean trash icon on every habit card.
+- Native `confirm()` dialog prevents accidental deletion.
+- Immediately removes habit, updates localStorage, and updates live statistics.
+
+### 6. Live Dynamic Summary Metrics
+- **Done Today**: Dynamically displays completed/total ratio (e.g., `3/5`).
+- **Circular Progress Ring**: Dynamically updates conic-gradient and percentage label (`60%`).
+- **Rhythm Tracker Widget**: Updates upper box score, percentage, and remaining counts.
+- **Empty State**: Beautiful illustration and message (`No habits yet! 🌱`) when all habits are deleted.
+
+### 7. Local Storage Persistence
+- Storage key: `habitlyHabits`.
+- Robust `try/catch` wrapper protecting against missing data, invalid JSON, and quota limitations.
+- Preserves IDs, emojis, names, and completion history across browser sessions.
+
+### 8. Daily Motivational Quote API
+- Live fetch from `https://dummyjson.com/quotes/random` using `async/await` and `try/catch`.
+- Initial loading state: `Loading your daily inspiration... ✨`
+- Fallback system: 5 curated motivational quotes automatically displayed if the network or API fails.
+- Manual "New Quote" refresh button.
 
 ---
 
-## 📋 CodGen Week 1 Checklist & Requirements
+## 📋 CodGen Week 2 Checklist & Requirements Verification
 
-| Requirement | Specification in Brief | Implementation Details |
+| Requirement | Specification | Implementation Details |
 | :--- | :--- | :--- |
-| **Header** | The Habitly name, logo/emoji, and plain-text date | Features official `logo.jpg`, `Habitly.` name, tagline, and plain-text date (`Friday, 20 November 2026`). |
-| **Summary Row** | 3 stat cards with hard-coded values | `Done today 3/5` (circular ring), `Best streak 12 days` (fire badge), and `This week 78%` (progress bar). |
-| **Habit Cards** | At least 5 cards in a grid with emoji, name, streak, and visible 'Complete' button | 5 daily habits forming a responsive grid with pastel emoji containers, category badges, teal-highlighted streaks, and visible Complete buttons. |
-| **Card Design Guide** | `White + soft shadow + 12px radius` | Habit and stat cards strictly use `border-radius: 12px`, pure `#FFFFFF` background, and soft dual shadows. |
-| **Official Colors** | Navy (`#0B1F3A`), Teal (`#14B8A6`), Background (`#F8FAFC`) | All colors configured in `:root`. Teal is used for buttons, accents, and streak highlights as instructed. |
-| **Spacing** | Multiples of `8px` | Strict 8px scale: `8px`, `16px`, `24px`, `32px`, `40px`. |
-| **Typography** | Inter from Google Fonts | Loaded Inter with system font fallback in `font-family`. |
-| **Grid Recommendation** | `repeat(auto-fit, minmax(240px, 1fr))` | Applied responsive grid with `repeat(auto-fit, minmax(260px, 1fr))` and 20px gaps. |
-| **Responsive** | Must look good at 360px, 768px, and 1280px | 1-column on phone (360px), 2-column on tablet (768px), and multi-column on laptop/desktop (1280px). Zero horizontal scroll. |
-| **Hover States** | Buttons and cards | Smooth elevation transitions on cards, teal hover and lift on buttons. |
-| **Footer** | `'Built with the CodGen Frontend Internship \| codgen.in'` | Verbatim match with styled link to `codgen.in`. |
+| **Vanilla Stack** | HTML5, CSS3, ES6+ JS | Zero external UI libraries, frameworks, or bundlers. |
+| **Initial Array** | 5 default habits | Initialized when localStorage is empty; preserved across refreshes. |
+| **Dynamic Cards** | `habits.map(createHabitCard).join("")` | Generated dynamically inside `renderHabits()`. |
+| **Add Habit** | Input, button, 12 emojis, Enter key | Validated for empty and case-insensitive duplicates with inline feedback. |
+| **Complete Today** | `YYYY-MM-DD` with `en-CA` | Toggles date in `completedDates`; button shifts between Complete and ✓ Completed. |
+| **Delete Habit** | Trash icon with `confirm()` | Prompts user; safely removes habit and updates statistics on confirmation. |
+| **Live Statistics** | Done Today ratio & ring | Dynamically reflects done/total habits and progress ring gradient. |
+| **Empty State** | Illustration + guidance | Appears when all habits are deleted; auto-clears on new habit creation. |
+| **localStorage** | Key `habitlyHabits` | Encapsulated in `saveHabits()` and `loadHabits()` with error handling. |
+| **Quote API** | DummyJSON + 5 fallbacks | Loaded asynchronously via `loadDailyQuote()`; non-blocking. |
 
 ---
 
@@ -55,11 +100,12 @@
 ```text
 Habitly/
 │
-├── index.html        # Semantic HTML5 markup with brand logo, cards, and footer
+├── index.html        # Semantic HTML5 markup with dynamic containers
 ├── style.css         # Pure CSS3 stylesheet using CSS variables, Grid, and Flexbox
+├── script.js         # Modular Vanilla JavaScript (ES6+) application logic
 ├── logo.jpg          # Official Habitly brand logo
 ├── .nojekyll         # GitHub Pages static deploy marker
-└── README.md         # Project documentation and submission details
+└── README.md         # Comprehensive project documentation
 ```
 
 ---
@@ -73,25 +119,12 @@ open index.html
 # Option 2: Lightweight local HTTP server
 python3 -m http.server 8000
 ```
-Then visit `http://localhost:8000`.
-
----
-
-## 🌐 Submission Links
-
-When submitting via your CodGen submission form, provide these two links:
-
-1. **GitHub Repository Link**:
-   `https://github.com/Antrikshh-Coder/Habitly`
-2. **Live GitHub Pages Link**:
-   `https://antrikshh-coder.github.io/Habitly/`
-
-*(Make sure to verify the live link in an incognito window before submitting, as instructed in the brief!)*
+Then visit `http://localhost:8000` in your web browser.
 
 ---
 
 ## 👨‍💻 Author
 
 **Antriksh Manwadkar**  
-*CodGen Frontend Development Internship – Week 1*  
+*CodGen Frontend Development Internship – Week 2*  
 Built with the CodGen Frontend Internship | [codgen.in](https://codgen.in)
