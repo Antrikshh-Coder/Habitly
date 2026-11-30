@@ -1,7 +1,8 @@
 /**
  * Habitly – Modern Habit Tracking Application
- * CodGen Frontend Development Internship | Week 2 Assignment
+ * CodGen Frontend Development Internship | Week 3 Assignment: Streaks & Insights
  * Technology: Pure Vanilla JavaScript (ES6+)
+ * Author: Antriksh Manwadkar
  */
 
 // =============================================================================
@@ -51,6 +52,7 @@ const EMOJI_CATEGORY_MAP = {
 
 let habits = [];
 let selectedEmoji = AVAILABLE_EMOJIS[0];
+let activeFilter = 'all'; // 'all' | 'done' | 'pending'
 let feedbackTimeout = null;
 
 // =============================================================================
@@ -58,11 +60,23 @@ let feedbackTimeout = null;
 // =============================================================================
 
 /**
- * Returns today's date formatted as YYYY-MM-DD in the local calendar.
- * Uses en-CA to avoid timezone shift errors from toISOString().
+ * Returns a date string formatted as YYYY-MM-DD for a given number of days ago.
+ * Accurately calculates in the user's local timezone.
+ * @param {number} daysAgo - Number of days in the past (0 = today, 1 = yesterday, etc.)
+ * @returns {string} YYYY-MM-DD
+ */
+function getDateString(daysAgo = 0) {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return date.toLocaleDateString('en-CA');
+}
+
+/**
+ * Returns today's date formatted as YYYY-MM-DD.
+ * @returns {string} YYYY-MM-DD
  */
 function getTodayDate() {
-  return new Date().toLocaleDateString('en-CA');
+  return getDateString(0);
 }
 
 /**
@@ -143,7 +157,48 @@ function saveHabits() {
 }
 
 // =============================================================================
-// 5. HELPER FUNCTIONS
+// 5. STREAK COUNTER LOGIC
+// =============================================================================
+
+/**
+ * Calculates consecutive days a habit has been completed.
+ *
+ * Rules:
+ * - If today is completed, start counting from today (daysAgo = 0).
+ * - If today is not completed, start counting from yesterday (daysAgo = 1).
+ * - Continue counting backwards until a missed day is found.
+ * - A missed day resets the streak.
+ * - Handles empty or invalid completion arrays safely.
+ *
+ * @param {Array<string>} completedDates Array of YYYY-MM-DD date strings
+ * @returns {number} Consecutive streak count
+ */
+function calculateStreak(completedDates) {
+  if (!Array.isArray(completedDates) || completedDates.length === 0) {
+    return 0;
+  }
+
+  const todayStr = getDateString(0);
+  const isCompletedToday = completedDates.includes(todayStr);
+
+  let streak = 0;
+  let daysAgo = isCompletedToday ? 0 : 1;
+
+  while (true) {
+    const targetDate = getDateString(daysAgo);
+    if (completedDates.includes(targetDate)) {
+      streak++;
+      daysAgo++;
+    } else {
+      break;
+    }
+  }
+
+  return streak;
+}
+
+// =============================================================================
+// 6. HELPER FUNCTIONS
 // =============================================================================
 
 /**
@@ -171,11 +226,12 @@ function getCategoryInfo(emoji) {
 }
 
 // =============================================================================
-// 6. CARD GENERATION & RENDERING
+// 7. CARD GENERATION & RENDERING
 // =============================================================================
 
 /**
  * Generates the HTML markup for a single habit card.
+ * Displays real-time streak and completion status.
  * @param {Object} habit
  * @returns {string}
  */
@@ -184,9 +240,7 @@ function createHabitCard(habit) {
   const isCompleted = habit.completedDates.includes(today);
   const category = getCategoryInfo(habit.emoji);
   const safeName = escapeHtml(habit.name);
-
-  // Status indicator
-  const streakText = isCompleted ? '1 day' : '7 days';
+  const streak = calculateStreak(habit.completedDates);
 
   return `
     <article class="habit-card ${isCompleted ? 'is-completed' : ''}" data-id="${habit.id}">
@@ -215,8 +269,8 @@ function createHabitCard(habit) {
       <div class="habit-body">
         <h3 class="habit-name">${safeName}</h3>
         <div class="streak-row">
-          <span class="streak-fire" aria-hidden="true">🔥</span>
-          <span class="streak-text">Streak: <strong class="streak-highlight">${streakText}</strong></span>
+          <span class="streak-fire ${streak > 0 ? 'active' : ''}" aria-hidden="true">🔥</span>
+          <span class="streak-text">Streak: <strong class="streak-highlight">${streak} day${streak === 1 ? '' : 's'}</strong></span>
         </div>
       </div>
 
@@ -228,50 +282,161 @@ function createHabitCard(habit) {
         aria-pressed="${isCompleted}"
         aria-label="${isCompleted ? 'Undo completion for ' + safeName : 'Complete ' + safeName}"
       >
-        <span class="btn-icon" aria-hidden="true">✓</span> ${isCompleted ? '✓ Completed' : 'Complete'}
+        <span class="btn-icon" aria-hidden="true">${isCompleted ? '✓' : '○'}</span>
+        <span>${isCompleted ? '✓ Completed' : 'Complete'}</span>
       </button>
     </article>
   `;
 }
 
 /**
- * Returns HTML markup for the empty state when no habits exist.
+ * Returns HTML markup for empty states based on the active filter.
+ * @param {string} filter
  * @returns {string}
  */
-function showEmptyState() {
+function showEmptyState(filter = 'all') {
+  if (habits.length === 0) {
+    return `
+      <div class="empty-state" role="status">
+        <div class="empty-state-icon" aria-hidden="true">🌱</div>
+        <h3 class="empty-state-title">No habits yet! 🌱</h3>
+        <p class="empty-state-desc">Every great journey begins with one small step. Add your first habit today.</p>
+      </div>
+    `;
+  }
+
+  if (filter === 'done') {
+    return `
+      <div class="empty-state" role="status">
+        <div class="empty-state-icon" aria-hidden="true">⏳</div>
+        <h3 class="empty-state-title">No habits completed yet today! ⏳</h3>
+        <p class="empty-state-desc">Take a moment to check off a habit above and keep your streak going.</p>
+      </div>
+    `;
+  }
+
+  if (filter === 'pending') {
+    return `
+      <div class="empty-state" role="status">
+        <div class="empty-state-icon" aria-hidden="true">🎉</div>
+        <h3 class="empty-state-title">All caught up! 🎉</h3>
+        <p class="empty-state-desc">Outstanding consistency! You have completed every single habit for today.</p>
+      </div>
+    `;
+  }
+
   return `
     <div class="empty-state" role="status">
       <div class="empty-state-icon" aria-hidden="true">🌱</div>
-      <h3 class="empty-state-title">No habits yet! 🌱</h3>
-      <p class="empty-state-desc">Every great journey begins with one small step. Add your first habit today.</p>
+      <h3 class="empty-state-title">No matching habits found.</h3>
+      <p class="empty-state-desc">Switch filters to see your habits.</p>
     </div>
   `;
 }
 
 /**
- * Reads habits array, generates cards, and updates UI summary statistics.
+ * Reads habits array, filters based on activeFilter, renders cards,
+ * and updates summary statistics and the weekly progress chart.
  */
 function renderHabits() {
   const grid = document.getElementById('habits-grid');
   if (!grid) return;
 
-  if (habits.length === 0) {
-    grid.innerHTML = showEmptyState();
+  const today = getTodayDate();
+
+  // Filter habits according to activeFilter
+  let filteredHabits = habits;
+  if (activeFilter === 'done') {
+    filteredHabits = habits.filter(h => h.completedDates.includes(today));
+  } else if (activeFilter === 'pending') {
+    filteredHabits = habits.filter(h => !h.completedDates.includes(today));
+  }
+
+  if (filteredHabits.length === 0) {
+    grid.innerHTML = showEmptyState(activeFilter);
   } else {
-    grid.innerHTML = habits.map(createHabitCard).join('');
+    grid.innerHTML = filteredHabits.map(createHabitCard).join('');
   }
 
   updateSummary();
+  renderWeeklyChart();
 }
 
+// =============================================================================
+// 8. WEEKLY PROGRESS BAR CHART (LAST 7 DAYS)
+// =============================================================================
+
 /**
- * Updates dynamic statistics (Done Today, percentage, circular ring, and counts).
+ * Renders the 7-day weekly progress bar chart.
+ * Uses pure HTML/CSS without external chart libraries.
+ * Highlights today's bar and updates whenever habits change.
+ */
+function renderWeeklyChart() {
+  const chartContainer = document.getElementById('weekly-chart');
+  if (!chartContainer) return;
+
+  const totalHabits = habits.length;
+  const barsHtml = [];
+
+  // Generate 7 days in chronological order from 6 days ago up to today (daysAgo = 0)
+  for (let daysAgo = 6; daysAgo >= 0; daysAgo--) {
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+
+    const dateStr = getDateString(daysAgo);
+    const dayShort = date.toLocaleDateString('en-US', { weekday: 'short' });
+    const dateNum = date.getDate();
+    const isToday = daysAgo === 0;
+
+    // Calculate completions for this day
+    const completedCount = habits.filter(
+      h => Array.isArray(h.completedDates) && h.completedDates.includes(dateStr)
+    ).length;
+
+    // Formula: (Number of habits completed on that day / Total number of habits) * 100
+    const pct = totalHabits > 0 ? Math.round((completedCount / totalHabits) * 100) : 0;
+    const barHeight = Math.max(pct, 4); // Min 4% height for clean base baseline
+
+    const fullDateLabel = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const tooltipText = `${dayShort}, ${fullDateLabel}: ${completedCount} of ${totalHabits} completed (${pct}%)`;
+
+    barsHtml.push(`
+      <div
+        class="chart-column ${isToday ? 'is-today' : ''}"
+        title="${tooltipText}"
+        role="group"
+        aria-label="${tooltipText}"
+      >
+        <span class="chart-pct-tooltip">${pct}%</span>
+        <div class="chart-track">
+          <div class="chart-bar" style="height: ${barHeight}%;"></div>
+        </div>
+        <span class="chart-day-label">${dayShort}</span>
+        <span class="chart-date-label">${isToday ? 'Today' : dateNum}</span>
+      </div>
+    `);
+  }
+
+  chartContainer.innerHTML = barsHtml.join('');
+}
+
+// =============================================================================
+// 9. LIVE SUMMARY STATISTICS
+// =============================================================================
+
+/**
+ * Updates dynamic statistics:
+ * - Done Today ratio, percentage, circular ring
+ * - Best Streak (highest current streak across all habits)
+ * - This Week completion rate over the last 7 days
+ * - Filter count badges (All, Done Today, Pending)
  */
 function updateSummary() {
   const today = getTodayDate();
   const total = habits.length;
   const completedToday = habits.filter(h => h.completedDates.includes(today)).length;
-  const percentage = total > 0 ? Math.round((completedToday / total) * 100) : 0;
+  const pendingToday = Math.max(0, total - completedToday);
+  const donePercentage = total > 0 ? Math.round((completedToday / total) * 100) : 0;
 
   // Stat Card 1: Done Today
   const statDoneEl = document.getElementById('stat-done-today');
@@ -279,64 +444,121 @@ function updateSummary() {
     statDoneEl.textContent = `${completedToday}/${total}`;
   }
 
-  // Circular Progress Ring
   const ringEl = document.getElementById('stat-progress-ring');
   const ringTextEl = document.getElementById('stat-ring-text');
   if (ringEl) {
-    ringEl.style.background = `conic-gradient(var(--teal) 0% ${percentage}%, var(--border) ${percentage}% 100%)`;
-    ringEl.setAttribute('aria-valuenow', percentage);
-    ringEl.setAttribute('aria-label', `${percentage}% of habits completed today`);
+    ringEl.style.background = `conic-gradient(var(--teal-accent) 0% ${donePercentage}%, var(--border) ${donePercentage}% 100%)`;
+    ringEl.setAttribute('aria-valuenow', donePercentage);
+    ringEl.setAttribute('aria-label', `${donePercentage}% of habits completed today`);
   }
   if (ringTextEl) {
-    ringTextEl.textContent = `${percentage}%`;
+    ringTextEl.textContent = `${donePercentage}%`;
   }
 
-  // Section Header Counts (e.g. "0 completed  5 total habits")
-  const completedCountEl = document.getElementById('habits-completed-count');
-  if (completedCountEl) {
-    completedCountEl.textContent = completedToday;
+  const statDoneSubEl = document.getElementById('stat-done-sub');
+  if (statDoneSubEl) {
+    statDoneSubEl.textContent =
+      completedToday === total && total > 0
+        ? 'All habits completed today! 🎉'
+        : 'Every small win matters.';
   }
 
-  const totalCountEl = document.getElementById('habits-total-count');
-  if (totalCountEl) {
-    totalCountEl.textContent = total;
+  // Stat Card 2: Best Streak (Highest current streak among all habits)
+  const bestStreak = total > 0
+    ? Math.max(0, ...habits.map(h => calculateStreak(h.completedDates)))
+    : 0;
+
+  const statBestStreakEl = document.getElementById('stat-best-streak');
+  if (statBestStreakEl) {
+    statBestStreakEl.textContent = `${bestStreak} Day${bestStreak === 1 ? '' : 's'}`;
   }
 
-  // Active Habits Badge in Section Header (if present)
-  const activeCountEl = document.getElementById('active-habits-count');
-  if (activeCountEl) {
-    activeCountEl.textContent = `${total} Active Habit${total === 1 ? '' : 's'}`;
+  const statStreakSubEl = document.getElementById('stat-streak-sub');
+  if (statStreakSubEl) {
+    statStreakSubEl.textContent = bestStreak > 0
+      ? 'Consistency creates progress.'
+      : 'Complete habits to start a streak!';
   }
 
-  // Hero Rhythm Tracker Widget
-  const rhythmScoreEl = document.getElementById('rhythm-score-main');
-  if (rhythmScoreEl) {
-    rhythmScoreEl.innerHTML = `${completedToday}<span class="score-dim">/${total}</span>`;
+  const statStreakBarEl = document.getElementById('stat-streak-bar');
+  if (statStreakBarEl) {
+    // Relative visual width for the streak bar (scaled up to 14 days benchmark)
+    const streakProgress = bestStreak > 0 ? Math.min(100, Math.round((bestStreak / 14) * 100)) : 0;
+    statStreakBarEl.style.width = `${streakProgress}%`;
   }
 
-  const rhythmTagEl = document.getElementById('rhythm-score-tag');
-  if (rhythmTagEl) {
-    rhythmTagEl.textContent = `${percentage}% Completed`;
+  // Stat Card 3: This Week (Overall completion rate over last 7 days)
+  let totalCompletionsInWeek = 0;
+  for (let daysAgo = 0; daysAgo < 7; daysAgo++) {
+    const dStr = getDateString(daysAgo);
+    totalCompletionsInWeek += habits.filter(
+      h => Array.isArray(h.completedDates) && h.completedDates.includes(dStr)
+    ).length;
   }
 
-  const rhythmRemainingEl = document.getElementById('rhythm-remaining');
-  if (rhythmRemainingEl) {
-    const remaining = Math.max(0, total - completedToday);
-    rhythmRemainingEl.textContent = `${remaining} habit${remaining === 1 ? '' : 's'} remaining`;
+  const totalPossibleCompletions = total * 7;
+  const weeklyRate = totalPossibleCompletions > 0
+    ? Math.round((totalCompletionsInWeek / totalPossibleCompletions) * 100)
+    : 0;
+
+  const statThisWeekEl = document.getElementById('stat-this-week');
+  if (statThisWeekEl) {
+    statThisWeekEl.textContent = `${weeklyRate}%`;
   }
 
-  const rhythmDayCurrentEl = document.getElementById('rhythm-day-current');
-  if (rhythmDayCurrentEl) {
-    rhythmDayCurrentEl.textContent = `${completedToday}/${total}`;
+  const statWeekSubEl = document.getElementById('stat-week-sub');
+  if (statWeekSubEl) {
+    statWeekSubEl.textContent = weeklyRate >= 80
+      ? 'Outstanding consistency!'
+      : weeklyRate > 0 ? 'Keep building momentum.' : 'Start your week strong.';
   }
+
+  const statWeekBarEl = document.getElementById('stat-week-bar');
+  if (statWeekBarEl) {
+    statWeekBarEl.style.width = `${weeklyRate}%`;
+  }
+
+  // Filter Count Badges
+  const countAllEl = document.getElementById('count-all');
+  if (countAllEl) countAllEl.textContent = total;
+
+  const countDoneEl = document.getElementById('count-done');
+  if (countDoneEl) countDoneEl.textContent = completedToday;
+
+  const countPendingEl = document.getElementById('count-pending');
+  if (countPendingEl) countPendingEl.textContent = pendingToday;
 }
 
 // =============================================================================
-// 7. HABIT ACTIONS: TOGGLE COMPLETE & DELETE
+// 10. HABIT FILTERS CONTROLLER
+// =============================================================================
+
+/**
+ * Activates a specific filter and re-renders habits list while preserving active filter.
+ * @param {'all' | 'done' | 'pending'} filter
+ */
+function setFilter(filter) {
+  if (!['all', 'done', 'pending'].includes(filter)) return;
+  activeFilter = filter;
+
+  // Update tab button active states
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(btn => {
+    const isSelected = btn.dataset.filter === filter;
+    btn.classList.toggle('active', isSelected);
+    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+  });
+
+  renderHabits();
+}
+
+// =============================================================================
+// 11. HABIT ACTIONS: TOGGLE COMPLETE & DELETE
 // =============================================================================
 
 /**
  * Toggles completion status for today's date for a specific habit.
+ * Preserves the active filter after completion.
  * @param {string} habitId
  */
 function toggleComplete(habitId) {
@@ -360,6 +582,7 @@ function toggleComplete(habitId) {
 
 /**
  * Prompts user for confirmation and removes habit from state and storage.
+ * Preserves the active filter after deletion.
  * @param {string} habitId
  */
 function deleteHabit(habitId) {
@@ -375,7 +598,7 @@ function deleteHabit(habitId) {
 }
 
 // =============================================================================
-// 8. ADD HABIT COMPONENT & VALIDATION
+// 12. ADD HABIT COMPONENT & VALIDATION
 // =============================================================================
 
 /**
@@ -419,6 +642,7 @@ function clearFormFeedback() {
 
 /**
  * Handles adding a new habit.
+ * Preserves the currently active filter after adding.
  */
 function addHabit() {
   const inputEl = document.getElementById('habit-name-input');
@@ -499,7 +723,7 @@ function setupEmojiPicker() {
 }
 
 // =============================================================================
-// 9. DAILY MOTIVATIONAL QUOTE API
+// 13. DAILY MOTIVATIONAL QUOTE API
 // =============================================================================
 
 /**
@@ -549,7 +773,7 @@ async function loadDailyQuote() {
 }
 
 // =============================================================================
-// 10. EVENT DELEGATION & INITIALIZATION
+// 14. EVENT DELEGATION & INITIALIZATION
 // =============================================================================
 
 /**
@@ -570,6 +794,17 @@ function setupEventListeners() {
   if (habitInputEl) {
     habitInputEl.addEventListener('input', () => {
       clearFormFeedback();
+    });
+  }
+
+  // Filter Button Clicks
+  const filterGroup = document.querySelector('.habits-filter-group');
+  if (filterGroup) {
+    filterGroup.addEventListener('click', (event) => {
+      const filterBtn = event.target.closest('.filter-btn');
+      if (!filterBtn) return;
+      const filter = filterBtn.dataset.filter;
+      if (filter) setFilter(filter);
     });
   }
 
@@ -629,7 +864,7 @@ if (typeof document !== 'undefined') {
   }
 }
 
-// Expose application methods for testing/inspection
+// Expose application methods for testing and external verification
 if (typeof window !== 'undefined') {
   window.HabitlyApp = {
     loadHabits,
@@ -640,9 +875,15 @@ if (typeof window !== 'undefined') {
     toggleComplete,
     deleteHabit,
     updateSummary,
+    renderWeeklyChart,
     showEmptyState,
-    loadDailyQuote,
+    setFilter,
+    getFilter: () => activeFilter,
+    calculateStreak,
+    getDateString,
     getTodayDate,
-    getHabits: () => habits
+    loadDailyQuote,
+    getHabits: () => habits,
+    setHabits: (newHabits) => { habits = newHabits; }
   };
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Habitly – Small habits. Extraordinary changes. A modern, responsive habit-tracking application.">
+  <meta name="description" content="Habitly – Small habits. Extraordinary changes. A modern, responsive habit-tracking application with streaks and weekly insights.">
   <title>Habitly | Build habits that stick</title>
 
   <!-- Favicon using official brand logo -->
@@ -36,7 +36,7 @@
       </div>
 
       <div class="header-right">
-        <div class="header-date" id="header-date">Friday, 27 November 2026</div>
+        <div class="header-date" id="header-date">Today</div>
       </div>
     </header>
 
@@ -94,10 +94,10 @@
       </section>
 
       <!-- ===================================================================
-           SUMMARY ROW (3 STAT CARDS)
-           - Done Today: Dynamic ratio + Circular Progress Ring
-           - Best Streak: 12 Days (Static placeholder) + Progress Bar
-           - This Week: 78% (Static placeholder) + Progress Bar
+           SUMMARY ROW (3 DYNAMIC STAT CARDS)
+           - Done Today: Real-time ratio + Circular Progress Ring
+           - Best Streak: Real-time highest streak across all habits
+           - This Week: Overall completion rate over the last 7 days
            =================================================================== -->
       <section class="summary-section" aria-label="Summary Statistics">
         <div class="stats-grid">
@@ -107,9 +107,9 @@
             <div class="stat-content">
               <div class="stat-meta">
                 <span class="stat-label">Done Today</span>
-                <div class="stat-value" id="stat-done-today">0/5</div>
+                <div class="stat-value" id="stat-done-today">0/0</div>
                 <p class="stat-desc">Habits completed</p>
-                <p class="stat-sub">Every small win matters.</p>
+                <p class="stat-sub" id="stat-done-sub">Every small win matters.</p>
               </div>
               <div class="stat-visual">
                 <div class="progress-ring" id="stat-progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Habits completed today">
@@ -121,35 +121,35 @@
             </div>
           </article>
 
-          <!-- Stat Card 2: Best Streak (Static Placeholder) -->
+          <!-- Stat Card 2: Best Streak (Dynamic) -->
           <article class="stat-card">
             <div class="stat-content-stacked">
               <div class="stat-meta">
                 <span class="stat-label">Best Streak</span>
-                <div class="stat-value">12 Days</div>
-                <p class="stat-desc">Personal best</p>
-                <p class="stat-sub">Consistency creates progress.</p>
+                <div class="stat-value" id="stat-best-streak">0 Days</div>
+                <p class="stat-desc">Highest current streak</p>
+                <p class="stat-sub" id="stat-streak-sub">Consistency creates progress.</p>
               </div>
               <div class="stat-bar-wrap">
-                <div class="stat-bar-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
-                  <div class="stat-bar-fill fill-streak"></div>
+                <div class="stat-bar-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Best streak progress">
+                  <div class="stat-bar-fill fill-streak" id="stat-streak-bar"></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Stat Card 3: This Week (Static Placeholder) -->
+          <!-- Stat Card 3: This Week (Dynamic) -->
           <article class="stat-card">
             <div class="stat-content-stacked">
               <div class="stat-meta">
                 <span class="stat-label">This Week</span>
-                <div class="stat-value">78%</div>
+                <div class="stat-value" id="stat-this-week">0%</div>
                 <p class="stat-desc">Weekly consistency</p>
-                <p class="stat-sub">Keep building momentum.</p>
+                <p class="stat-sub" id="stat-week-sub">Keep building momentum.</p>
               </div>
               <div class="stat-bar-wrap">
-                <div class="stat-bar-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
-                  <div class="stat-bar-fill fill-week"></div>
+                <div class="stat-bar-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly completion rate">
+                  <div class="stat-bar-fill fill-week" id="stat-week-bar"></div>
                 </div>
               </div>
             </div>
@@ -159,19 +159,70 @@
       </section>
 
       <!-- ===================================================================
+           WEEKLY PROGRESS BAR CHART (LAST 7 DAYS)
+           =================================================================== -->
+      <section class="chart-section" aria-label="Weekly Habit Consistency Chart">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-header-text">
+              <h3 class="chart-title">Weekly Habit Consistency</h3>
+              <p class="chart-subtitle">Completion rate for each of the last 7 days</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot dot-past"></span> Past Days</span>
+              <span class="legend-item"><span class="legend-dot dot-today"></span> Today</span>
+            </div>
+          </div>
+          <div class="chart-container" id="weekly-chart" role="region" aria-label="Last 7 days habit completion chart">
+            <!-- 7 vertical bars injected dynamically by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
            HABITS SECTION & ADD HABIT COMPONENT
            =================================================================== -->
       <section class="habits-section" aria-labelledby="habits-heading">
         
-        <!-- Section Header with Real-Time Counts -->
+        <!-- Section Header with Interactive Filters and Real-Time Counts -->
         <div class="habits-header">
-          <div>
+          <div class="habits-header-left">
             <h2 id="habits-heading" class="habits-title">Your Daily Habits</h2>
             <p class="habits-subtitle">Little actions. Big transformations.</p>
           </div>
-          <div class="habits-counts-badge">
-            <span class="count-highlight" id="habits-completed-count">0</span> completed &nbsp;&nbsp;
-            <span class="count-highlight" id="habits-total-count">5</span> total habits
+
+          <!-- Habit Filter Tabs -->
+          <div class="habits-filter-group" role="tablist" aria-label="Filter habits by completion status">
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter="all"
+              id="filter-all"
+              role="tab"
+              aria-selected="true"
+            >
+              All <span class="filter-badge" id="count-all">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="done"
+              id="filter-done"
+              role="tab"
+              aria-selected="false"
+            >
+              Done Today <span class="filter-badge" id="count-done">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="pending"
+              id="filter-pending"
+              role="tab"
+              aria-selected="false"
+            >
+              Pending <span class="filter-badge" id="count-pending">0</span>
+            </button>
           </div>
         </div>
 

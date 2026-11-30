@@ -1,97 +1,87 @@
 # 🚀 Habitly – Modern Habit Tracking Application
 
 > **CodGen Frontend Development Internship | Habitly**  
-> **Week 2 Assignment: MAKE IT WORK – Turn Habitly into a Functional Habit Tracking Application**  
+> **Week 3 Assignment: Streaks & Insights – Turn Habitly into an Insightful, Data-Driven Habit Tracker**  
 > Built by **Antriksh Manwadkar**
 
 ---
 
 ## 📌 Project Overview
 
-**Habitly** is a clean, modern, and fully functional SaaS habit-tracking dashboard. Upgraded for **CodGen Week 2**, it transforms the static Week 1 design into an interactive, data-driven web application using **Pure Vanilla JavaScript (ES6+)**, browser `localStorage`, and the **DummyJSON Quotes API**.
+**Habitly** is a clean, modern, and fully functional SaaS habit-tracking dashboard. Upgraded for **CodGen Week 3: Streaks & Insights**, it enhances the application with real-time consecutive streak calculation, a 7-day weekly progress bar chart, interactive habit filtering (All, Done Today, Pending), dynamic dashboard metrics, and edge-case resilience using **Pure Vanilla JavaScript (ES6+)**, CSS3, and browser `localStorage`.
 
-- **Technologies**: Pure HTML5, CSS3, Vanilla JavaScript (Zero external frameworks/libraries)
+- **Technologies**: Pure HTML5, CSS3, Vanilla JavaScript (Zero external libraries, frameworks, or chart packages)
 - **Live Demo (GitHub Pages)**: [https://antrikshh-coder.github.io/Habitly/](https://antrikshh-coder.github.io/Habitly/)
 - **GitHub Repository**: [https://github.com/Antrikshh-Coder/Habitly](https://github.com/Antrikshh-Coder/Habitly)
 
 ---
 
-## ✨ Features & Week 2 Implementation
+## ✨ Features & Week 3 Implementation
 
-### 1. Data-First JavaScript Array Architecture
-- Dynamic habit management storing habits in an array of objects:
-  ```javascript
-  {
-    id: "habit-1",
-    name: "Drink 2L Water",
-    emoji: "💧",
-    completedDates: []
-  }
-  ```
-- 5 Default habits initialized on first launch:
-  1. 💧 Drink 2L Water
-  2. 📚 Read 20 Pages
-  3. 🏃 Morning Exercise
-  4. 🧘 Meditation
-  5. 💻 Learn Coding
-- Safe initialization: User modifications and deleted states are persisted and never overwritten with defaults on refresh.
+### 1. Real-Time Habit Streak Counter
+- Implemented `calculateStreak(completedDates)` using pure JavaScript:
+  - If today is completed, begins counting consecutively starting from today (`daysAgo = 0`).
+  - If today is not yet completed, begins counting backwards starting from yesterday (`daysAgo = 1`).
+  - Continues counting consecutive days backwards until a missed day is encountered.
+  - A missed day resets the streak count to zero.
+  - Safely handles empty or missing completion date arrays.
+- Implemented reusable `getDateString(daysAgo)` helper returning dates in `YYYY-MM-DD` format according to the user's local timezone.
+- Each habit card dynamically displays its current streak count alongside a glowing fire icon (`🔥 5 days` or `🔥 0 days`).
 
-### 2. Dynamic Habit Rendering
-- `renderHabits()` and `createHabitCard(habit)` dynamically construct cards with semantic HTML.
-- Preserved category pastel tags (Health, Learning, Fitness, Wellness, Productivity) and teal-highlighted active streak tags.
+### 2. 7-Day Weekly Progress Bar Chart
+- Renders the last 7 days in chronological order (from 6 days ago up to today).
+- Displays day labels (`Mon`, `Tue`, etc.) and date numbers.
+- Visually highlights today's column with glowing teal gradient, elevated bar, and a "Today" pill badge.
+- Real-time completion formula:
+  $$\text{Completion Percentage} = \left(\frac{\text{Habits completed on that day}}{\text{Total number of habits}}\right) \times 100$$
+  *(Safely defaults to 0% when total habits is 0, avoiding any `NaN` or division-by-zero).*
+- Hover effects with detailed tooltips and smooth CSS transitions.
+- Pure CSS bar rendering without installing Chart.js, Recharts, or ApexCharts.
+- Automatically updates whenever a habit is completed, uncompleted, added, or deleted.
 
-### 3. Add New Habit Component
-- Input field with keyboard Enter submission support.
-- Interactive 12-icon emoji picker (`💧 📚 🏃 🧘 💻 🎨 🎯 🥗 🚴 🎵 🌱 💤`).
-- Full inline validation (no blocking `alert()` popups):
-  - Rejects empty or whitespace-only inputs ("Please enter a habit name.").
-  - Case-insensitive duplicate detection ("This habit already exists!").
-  - Success feedback toast ("Habit added successfully! 🎉").
+### 3. Live Dynamic Summary Statistics
+- **Done Today**: Real-time completed/total ratio (`3/5`) and circular progress ring with percentage.
+- **Best Streak**: Dynamically computes the maximum consecutive streak achieved among all active habits.
+- **This Week**: Calculates the overall completion rate across all habits over the last 7 days:
+  $$\text{Weekly Consistency Rate} = \left(\frac{\text{Total completions in the last 7 days}}{\text{Total habits} \times 7}\right) \times 100$$
+  *(Handles edge cases with zero habits gracefully by displaying 0%).*
 
-### 4. Complete & Undo Tracking
-- Toggle completion button with real-time state feedback.
-- Incomplete: `Complete`
-- Completed: `✓ Completed` (teal highlight, active background).
-- Uses local calendar dates formatted as `YYYY-MM-DD` via `new Date().toLocaleDateString('en-CA')` (preventing UTC timezone shift bugs).
+### 4. Interactive Habit Filters
+- Three tab filters:
+  - **All**: Displays all active habits.
+  - **Done Today**: Displays only habits completed today.
+  - **Pending**: Displays habits that remain to be completed today.
+- Each filter button includes live count badges (`All (5)`, `Done Today (2)`, `Pending (3)`).
+- Filter persistence: The selected filter remains active when adding, completing, uncompleting, or deleting a habit.
+- Filter-specific empty states with friendly guidance:
+  - Empty habits list: *"No habits yet! 🌱 Add your first habit today."*
+  - Empty Done Today: *"No habits completed yet today! ⏳ Check off a habit above to build your streak."*
+  - Empty Pending: *"All caught up! 🎉 Fantastic job, you have completed all habits for today!"*
 
-### 5. Delete with Confirmation
-- Clean trash icon on every habit card.
-- Native `confirm()` dialog prevents accidental deletion.
-- Immediately removes habit, updates localStorage, and updates live statistics.
-
-### 6. Live Dynamic Summary Metrics
-- **Done Today**: Dynamically displays completed/total ratio (e.g., `3/5`).
-- **Circular Progress Ring**: Dynamically updates conic-gradient and percentage label (`60%`).
-- **Rhythm Tracker Widget**: Updates upper box score, percentage, and remaining counts.
-- **Empty State**: Beautiful illustration and message (`No habits yet! 🌱`) when all habits are deleted.
-
-### 7. Local Storage Persistence
-- Storage key: `habitlyHabits`.
-- Robust `try/catch` wrapper protecting against missing data, invalid JSON, and quota limitations.
-- Preserves IDs, emojis, names, and completion history across browser sessions.
-
-### 8. Daily Motivational Quote API
-- Live fetch from `https://dummyjson.com/quotes/random` using `async/await` and `try/catch`.
-- Initial loading state: `Loading your daily inspiration... ✨`
-- Fallback system: 5 curated motivational quotes automatically displayed if the network or API fails.
-- Manual "New Quote" refresh button.
+### 5. Preserved Core Functionalities
+- Add new habits with 12-icon emoji picker and inline duplicate/empty validation.
+- Toggle habit completion with immediate state feedback.
+- Delete habit with confirmation modal.
+- Asynchronous DummyJSON Daily Inspiration quote with 5 curated fallback quotes.
+- LocalStorage persistence under key `habitlyHabits`.
+- Fully responsive across 360px (mobile), 768px (tablet), and 1140px+ (desktop).
 
 ---
 
-## 📋 CodGen Week 2 Checklist & Requirements Verification
+## 📋 CodGen Week 3 Requirements Checklist & Verification
 
 | Requirement | Specification | Implementation Details |
 | :--- | :--- | :--- |
-| **Vanilla Stack** | HTML5, CSS3, ES6+ JS | Zero external UI libraries, frameworks, or bundlers. |
-| **Initial Array** | 5 default habits | Initialized when localStorage is empty; preserved across refreshes. |
-| **Dynamic Cards** | `habits.map(createHabitCard).join("")` | Generated dynamically inside `renderHabits()`. |
-| **Add Habit** | Input, button, 12 emojis, Enter key | Validated for empty and case-insensitive duplicates with inline feedback. |
-| **Complete Today** | `YYYY-MM-DD` with `en-CA` | Toggles date in `completedDates`; button shifts between Complete and ✓ Completed. |
-| **Delete Habit** | Trash icon with `confirm()` | Prompts user; safely removes habit and updates statistics on confirmation. |
-| **Live Statistics** | Done Today ratio & ring | Dynamically reflects done/total habits and progress ring gradient. |
-| **Empty State** | Illustration + guidance | Appears when all habits are deleted; auto-clears on new habit creation. |
-| **localStorage** | Key `habitlyHabits` | Encapsulated in `saveHabits()` and `loadHabits()` with error handling. |
-| **Quote API** | DummyJSON + 5 fallbacks | Loaded asynchronously via `loadDailyQuote()`; non-blocking. |
+| **Vanilla Stack** | HTML5, CSS3, ES6+ JS | Zero chart libraries or external frameworks. |
+| **Streak Counter** | `calculateStreak(completedDates)` | Consecutive day counter with today/yesterday branching and missed-day reset. |
+| **Date Helper** | `getDateString(daysAgo)` | Returns `YYYY-MM-DD` in local time. |
+| **Weekly Chart** | 7 vertical CSS bars | Last 7 days, completion percentage, today highlight, hover tooltips. |
+| **Best Streak** | Max streak among habits | Dynamic value, auto-updating on completion change. |
+| **This Week** | 7-day overall completion rate | Accurately calculates 7-day completion percentage across all habits. |
+| **Done Today** | Today's completion ratio | Preserved and updated dynamically with progress ring. |
+| **Habit Filters** | All, Done Today, Pending | Instant filtering, active tab styling, filter-specific empty states. |
+| **Filter Stability** | Retain filter across actions | Preserves active filter after adding, completing, or deleting habits. |
+| **Edge Cases** | 14 test scenarios | Verified 100% pass across all 14 edge cases. |
 
 ---
 
@@ -100,7 +90,7 @@
 ```text
 Habitly/
 │
-├── index.html        # Semantic HTML5 markup with dynamic containers
+├── index.html        # Semantic HTML5 markup with chart, filters, cards, and modal containers
 ├── style.css         # Pure CSS3 stylesheet using CSS variables, Grid, and Flexbox
 ├── script.js         # Modular Vanilla JavaScript (ES6+) application logic
 ├── logo.jpg          # Official Habitly brand logo
@@ -126,5 +116,5 @@ Then visit `http://localhost:8000` in your web browser.
 ## 👨‍💻 Author
 
 **Antriksh Manwadkar**  
-*CodGen Frontend Development Internship – Week 2*  
+*CodGen Frontend Development Internship – Week 3*  
 Built with the CodGen Frontend Internship | [codgen.in](https://codgen.in)
